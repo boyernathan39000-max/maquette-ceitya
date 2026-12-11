@@ -315,3 +315,9 @@ h2 em,h1 em{font-style:italic;color:var(--ct-magenta)}
 @media (max-width:860px){.ct-contact .ct-carte{min-height:220px;flex:none;height:240px}}
 .ct-itineraire{position:absolute;left:16px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:8px}
 .ct-itineraire svg{width:18px;height:18px}
+/* contact (Nathan 11/12) : une chambre en fond à la place de l'aplat de couleur */
+.contact{background:linear-gradient(rgba(33,24,20,.62),rgba(33,24,20,.62)),url("../assets/img/confort-1.jpg") center/cover no-repeat}
+.contact .section__entete .surtitre{color:#fff}
+.contact .section__entete h2{color:#fff}
+.contact .section__entete h2 em{color:#fff}
+.ct-contact .ct-carte{background:#ece3d8}
