@@ -302,3 +302,16 @@ h2 em,h1 em{font-style:italic;color:var(--ct-magenta)}
 .ct-bandeau-avis__cit{font-size:.95rem;overflow:visible;text-overflow:clip}
 .ct-bandeau-avis{padding:10px 12px 10px 20px;gap:14px}
 .ct-bandeau-avis__l{gap:10px}
+/* contact (Nathan 11/12) : coordonnées et avis au-dessus d'une carte moins haute */
+.ct-contact__carte{display:flex;flex-direction:column;gap:18px}
+.ct-coord-carte{background:#fff;border-radius:var(--r-carte);box-shadow:var(--ombre-carte);padding:24px 26px;display:grid;gap:16px}
+.ct-coord-carte .ct-coord{margin:0}
+.ct-coord__tel{display:inline-flex;align-items:center;gap:10px}
+.ct-coord__tel svg{width:20px;height:20px;color:var(--ct-magenta)}
+.ct-coord-avis{margin:0;padding-top:14px;border-top:1px solid var(--bordure-douce)}
+.ct-coord-avis blockquote{margin:8px 0 0;font-family:var(--f-titre);font-style:italic;font-size:1.1rem;line-height:1.4}
+.ct-coord-avis__src{font-weight:400;opacity:.7}
+.ct-contact .ct-carte{flex:1;height:auto;min-height:220px;max-height:300px}
+@media (max-width:860px){.ct-contact .ct-carte{min-height:220px;flex:none;height:240px}}
+.ct-itineraire{position:absolute;left:16px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:8px}
+.ct-itineraire svg{width:18px;height:18px}
