@@ -255,3 +255,50 @@ h2 em,h1 em{font-style:italic;color:var(--ct-magenta)}
   .ct-chambres{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
   .ct-chambre{flex:0 0 calc((100% - 36px)/3)}
 }
+
+/* ---------- retouches de Nathan du 11/12/2026 ---------- */
+/* boutons : petit zoom au survol */
+.btn{transition:transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.btn:hover,.btn:focus-visible{transform:scale(1.05)}
+/* menu : icône téléphone à gauche du numéro */
+.entete__tel{display:inline-flex;align-items:center;gap:8px}
+.entete__tel svg{width:18px;height:18px;flex:none;color:var(--ct-magenta)}
+.entete[data-etat="transparent"] .entete__tel svg{color:#fff}
+/* textes tenus sur une ligne quand la largeur le permet */
+@media (min-width:900px){.ct-une-ligne{white-space:nowrap;max-width:none !important}}
+.ct-hero .hero__sous-titre{max-width:none}
+.ct-hero-avis{margin-bottom:2px}
+/* note courte : étoiles + 4,5 sur 5 */
+.ct-note{display:flex;align-items:center;gap:10px;margin:0;font-size:.9rem;font-weight:600;white-space:nowrap}
+.ct-cta-note{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:8px}
+.ct-cta-note .btn{margin-top:0 !important}
+/* chambres : tout sur la carte, carrousel en tête, bouton en pied */
+.ct-chambre{cursor:default;height:100%}
+.ct-chambre__photo{aspect-ratio:auto}
+.ct-chambre__photo .carrousel__cadre{border-radius:0}
+.ct-chambre__photo .carrousel__barre{padding:8px 14px 0}
+.ct-chambre__corps{flex:1;gap:10px}
+.ct-chambre__titre{margin:0}
+.ct-liste--carte{gap:7px;font-size:.9rem;margin:2px 0 6px}
+.ct-liste--carte svg{width:17px;height:17px}
+.ct-chambre__btn{margin-top:auto;width:100%;justify-content:center}
+.ct-chambres{align-items:stretch}
+/* services : tout sur la carte */
+.ct-service{cursor:default}
+.ct-service__corps{gap:8px}
+.ct-service__titre{margin:0}
+.ct-service__resume{margin:0}
+/* services : bandeau d'avis fin sur toute la largeur, avec bouton */
+.ct-bandeau-avis{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border:1px solid var(--bordure-douce);border-radius:16px;padding:12px 14px 12px 22px;box-shadow:var(--ombre-carte)}
+.ct-bandeau-avis__l{display:flex;align-items:center;gap:12px;margin:0;min-width:0;white-space:nowrap}
+.ct-bandeau-avis__note{font-weight:700;font-size:.9rem}
+.ct-bandeau-avis__cit{font-family:var(--f-titre);font-style:italic;font-size:1.08rem;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px){.ct-bandeau-avis{flex-direction:column;align-items:flex-start}.ct-bandeau-avis__l{white-space:normal;flex-wrap:wrap}}
+/* crédits des alentours : une ligne */
+.ct-credits{max-width:none}
+/* rangées de cartes à hauteur égale ; citation du bandeau entière sur une ligne */
+@media (min-width:961px){.ct-chambres{align-items:stretch}.ct-chambre{height:auto;align-self:stretch}}
+.ct-chambre.apparait{display:flex}
+.ct-bandeau-avis__cit{font-size:.95rem;overflow:visible;text-overflow:clip}
+.ct-bandeau-avis{padding:10px 12px 10px 20px;gap:14px}
+.ct-bandeau-avis__l{gap:10px}
