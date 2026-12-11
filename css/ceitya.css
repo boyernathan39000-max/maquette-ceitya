@@ -1,0 +1,257 @@
+/* Hôtel Le Ceïtya : habillage du gabarit du site livré de T'Nature (reset, tokens et style copiés tels quels, via Cocoplume).
+   Trois couleurs, toutes prises dans son logo (voir 01-Plan.md) : le beige du lettrage éclairci en crème (#F6F1EA),
+   le brun noir de la bande (#211814), le magenta du Y (#C70061, aussi la couleur des étoiles).
+   Titres en Newsreader, texte en Manrope (SIL OFL, hébergées sur le site). Chargée en dernier. */
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/polices/newsreader-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400 700;font-display:swap;src:url(../assets/polices/newsreader-italic.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/polices/manrope-normal-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/polices/manrope-normal-600-latin.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/polices/manrope-normal-700-latin.woff2) format('woff2')}
+
+:root{
+  --ct-creme:#F6F1EA;--ct-brun:#211814;--ct-magenta:#C70061;
+  --ct-creme-2:#EDE5DA;--ct-brun-doux:#5C4F48;--ct-magenta-pale:#F6E1EA;
+  --c-encre:var(--ct-brun);--c-encre-doux:var(--ct-brun-doux);--c-blanc:#FFFFFF;
+  --c-ivoire:var(--ct-creme);--c-creme:var(--ct-creme-2);--c-sable:var(--ct-creme-2);--c-peche:var(--ct-magenta-pale);
+  --c-rose-poudre:var(--ct-magenta-pale);--c-rose:var(--ct-magenta);--c-corail:var(--ct-magenta);--c-framboise:#A00050;
+  --c-bois-rose:var(--ct-magenta);--c-bois-rose-sombre:#A00050;--c-bois-rose-fond:var(--ct-magenta);--c-terre-texte:var(--ct-brun-doux);
+  --c-mauve:var(--ct-magenta-pale);--c-ocre:var(--ct-magenta);--etoile:var(--ct-magenta);
+  --action-fond:var(--ct-magenta);--action-fond-survol:var(--ct-brun);
+  --bordure-douce:rgba(33,24,20,.14);
+  --f-titre:'Newsreader',Georgia,serif;
+  --f-ui:'Manrope','Helvetica Neue',Arial,sans-serif;
+  --f-corps:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;
+  --fs-h2:clamp(1.8rem,3.2vw,2.8rem);
+  --lh-titre:1.12;
+  --r-pilule:10px;--r-carte:14px;
+  --ombre-carte:0 14px 34px -22px rgba(33,24,20,.45);
+  --ombre-survol:0 22px 44px -22px rgba(33,24,20,.55);
+  --h-header:84px;
+}
+@media (max-width:767px){:root{--h-header:72px}}
+
+body{font-family:var(--f-corps)}
+h1,h2,h3,h4,.hero__titre,.modale__titre{font-family:var(--f-titre);font-weight:500;letter-spacing:-.01em}
+h2 em,h1 em{font-style:italic;color:var(--ct-magenta)}
+.hero__titre em{color:inherit}
+.btn{font-family:var(--f-ui);font-weight:700;font-size:.82rem;letter-spacing:.08em;border:1.5px solid transparent}
+.btn--primaire{background:var(--ct-magenta);color:#fff}
+.btn--primaire:hover,.btn--primaire:focus-visible{background:var(--ct-brun);color:#fff}
+.btn--contour{border-color:rgba(33,24,20,.35);color:var(--ct-brun);background:transparent}
+.btn--contour:hover{background:var(--ct-brun);border-color:var(--ct-brun);color:#fff}
+.surtitre{display:inline-block;font-size:.76rem;letter-spacing:.16em;font-weight:700;color:var(--ct-magenta);text-transform:uppercase;margin-bottom:14px;background:none;padding:0}
+.section--blanc::before{display:none}
+.section--blanc{background:#fff}
+.section--ivoire{background:var(--ct-creme)}
+.placeholder-img{background-image:none;background-color:var(--ct-creme-2)}
+.saut-contenu{position:absolute;left:-9999px}
+.saut-contenu:focus{left:12px;top:12px;z-index:10000;background:#fff;padding:8px 12px}
+
+/* ---------- en-tête : numéro en texte, graisse normale, jamais souligné (O1, O11) ---------- */
+.entete[data-etat="opaque"]{background:var(--ct-creme);box-shadow:0 10px 30px -24px rgba(33,24,20,.6)}
+.entete__logo{--h-logo:70px}
+@media (max-width:767px){.entete__logo{--h-logo:50px}}
+.entete__tel,.entete__tel:hover,.entete__tel:focus,.entete__tel:focus-visible{font-weight:400;text-decoration:none;color:var(--ct-brun);font-size:.95rem;white-space:nowrap;cursor:default}
+.entete[data-etat="transparent"] .entete__tel{color:#fff}
+.nav__lien{white-space:nowrap;font-weight:600}
+.nav-mobile{background:var(--ct-creme)}
+.nav-mobile__pied{display:grid;gap:14px;justify-items:start}
+.ct-tel-texte{margin:0;font-weight:400;text-decoration:none}
+@media (max-width:767px){.entete__tel{display:none}}
+@media (max-width:1100px) and (min-width:768px){.entete__tel{display:none}}
+
+/* ---------- écran d'entrée ---------- */
+.loader{background:var(--ct-brun)}
+.loader__logo::before{background:radial-gradient(closest-side,rgba(33,24,20,.62),rgba(33,24,20,0) 100%)}
+
+/* ---------- héros : titre en bas à gauche, dégradé en diagonale, avis sans fond (O2, O3) ---------- */
+.ct-hero{align-items:end}
+.ct-hero .hero__voile{background:linear-gradient(180deg,rgba(33,24,20,.62) 0,rgba(33,24,20,0) 24%),linear-gradient(35deg,rgba(33,24,20,.86) 0%,rgba(33,24,20,.55) 38%,rgba(33,24,20,.12) 70%,rgba(33,24,20,.28) 100%)}
+.ct-hero__contenu{justify-items:start;text-align:left;gap:18px;padding-block:calc(var(--h-header) + 40px) clamp(56px,9vh,96px);max-width:var(--largeur-max);width:100%;margin-inline:auto;padding-inline:var(--gouttiere);box-sizing:border-box}
+.ct-nowrap{white-space:nowrap}
+.ct-hero .hero__titre{max-width:20ch;font-size:clamp(1.9rem,5.2vw,4.4rem);line-height:1.04;text-align:left;text-shadow:0 2px 20px rgba(20,14,12,.45)}
+.ct-hero .hero__sous-titre{text-align:left;margin:0;max-width:44ch}
+.ct-hero .hero__ctas{justify-content:flex-start}
+.ct-hero-avis{display:grid;gap:4px;color:#fff;text-shadow:0 1px 3px rgba(20,14,12,.85),0 0 16px rgba(20,14,12,.6);background:none;max-width:100%}
+.ct-hero-avis p{margin:0;text-align:left}
+.ct-hero-avis__l1{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;font-size:.95rem;font-weight:600}
+.ct-hero-avis__l2{font-family:var(--f-titre);font-style:italic;font-size:clamp(1rem,1.4vw,1.2rem);white-space:nowrap;overflow:hidden;text-overflow:clip}
+.ct-hero .ct-etoiles{filter:drop-shadow(0 1px 2px rgba(20,14,12,.6))}
+@media (max-width:420px){.ct-hero-avis__l2{font-size:.92rem}}
+
+/* ---------- étoiles : une seule ligne, 16 px, écart de 3 px, une couleur ---------- */
+.ct-etoiles{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;gap:3px;color:var(--ct-magenta);vertical-align:middle;line-height:1;flex:none}
+.ct-etoiles svg{width:16px;height:16px;flex:none;display:block}
+.ct-avis{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left}
+.ct-avis__ligne{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;font-size:.9rem;font-weight:600}
+.ct-avis blockquote{margin:0;font-family:var(--f-titre);font-style:italic;font-size:1.18rem;line-height:1.45}
+.ct-avis__src{font-size:.85rem;color:var(--ct-brun-doux)}
+.ct-avis--centre{align-items:center;text-align:center}
+.ct-avis--centre .ct-avis__ligne{justify-content:center}
+.ct-avis--centre blockquote,.ct-avis--centre .ct-avis__src{text-align:center}
+.ct-heb-avis{margin:40px auto 0;max-width:720px}
+
+/* ---------- atouts ---------- */
+.points{background:var(--ct-brun);color:#fff}
+.points__liste{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;margin:0;padding:0}
+.points__item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 14px;border-left:1px solid rgba(255,255,255,.14)}
+.points__item:first-child{border-left:0}
+.points__icone{color:var(--ct-magenta)}
+.points__icone svg{width:30px;height:30px}
+.points__chiffre{font-family:var(--f-titre);font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:500;color:#fff;white-space:nowrap}
+.points__libelle{font-size:.95rem;color:rgba(255,255,255,.86)}
+@media (max-width:900px){
+  .points{overflow:visible}
+  .points > .contenant{max-width:100%;padding-inline:16px}
+  .points__liste{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;animation:none !important;transform:none !important;width:auto !important;overflow:visible !important;padding:0 !important;gap:0 !important}
+  .points__item{flex:none !important;width:auto !important;min-width:0 !important;padding:22px 10px !important;margin:0 !important}
+  .points__item:nth-child(3){border-left:0}
+  .points__item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+  .points__item--copie{display:none !important}
+  .points__libelle{white-space:normal}
+}
+
+/* ---------- l'hôtel : titre à mot en italique, deux photos superposées ---------- */
+.ct-split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ct-split__texte h2{margin:0 0 18px;max-width:18ch}
+.ct-split__texte p{max-width:56ch;margin:0 0 16px}
+.ct-chapeau{font-size:1.14rem;line-height:1.6}
+.ct-split__texte .btn{margin-top:8px}
+.ct-superpose{position:relative;min-height:440px}
+.ct-superpose figure{margin:0;border-radius:var(--r-carte);overflow:hidden;box-shadow:var(--ombre-carte)}
+.ct-superpose img{width:100%;height:100%;object-fit:cover;display:block}
+.ct-superpose__fond{position:absolute;right:0;top:0;width:78%;height:82%}
+.ct-superpose__devant{position:absolute;left:0;bottom:0;width:52%;aspect-ratio:3/4;border:6px solid var(--ct-creme)}
+@media (max-width:860px){.ct-split{grid-template-columns:1fr}.ct-superpose{min-height:360px}}
+.ct-bloc-titre{margin:clamp(44px,6vw,80px) 0 20px}
+.ct-compris{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ct-compris li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--bordure-douce);border-radius:12px;padding:14px 16px;line-height:1.3}
+.ct-compris svg{width:26px;height:26px;flex:none;color:var(--ct-magenta)}
+.ct-compris b{display:block;font-weight:700}
+.ct-compris small{display:block;color:var(--ct-brun-doux);font-size:.88rem}
+@media (max-width:860px){.ct-compris{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ct-compris{grid-template-columns:1fr}}
+.ct-equipe{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.ct-equipe__photo{margin:0;border-radius:var(--r-carte);overflow:hidden;aspect-ratio:3/4;box-shadow:var(--ombre-carte);max-height:560px}
+.ct-equipe__photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ct-equipe__nom{font-family:var(--f-titre);font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.02;margin:0 0 14px;color:var(--ct-brun)}
+.ct-equipe__phrase{font-size:1.15rem;line-height:1.55;margin:0 0 24px;max-width:44ch}
+@media (max-width:860px){.ct-equipe{grid-template-columns:1fr}.ct-equipe__photo{max-width:380px}}
+
+/* ---------- pastille ---------- */
+.ct-pastille{align-self:flex-start;display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ct-magenta);background:var(--ct-magenta-pale);padding:5px 11px;border-radius:999px}
+.ct-pastille--clair{color:#fff;background:rgba(255,255,255,.14)}
+
+/* ---------- chambres : ligne de trois cartes qui défile (O7 : le rayon reste sur le conteneur) ---------- */
+.ct-defile{overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;margin-inline:-4px;scrollbar-width:thin}
+.ct-chambres{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px}
+.ct-chambre{display:flex;flex-direction:column;width:100%;padding:0;border:0;border-radius:var(--r-carte);overflow:hidden;background:#fff;cursor:pointer;text-align:left;box-shadow:var(--ombre-carte);scroll-snap-align:start;transition:box-shadow .35s ease;border:1px solid var(--bordure-douce)}
+.ct-chambre:hover,.ct-chambre:focus-visible{box-shadow:var(--ombre-survol)}
+.ct-chambre__photo{aspect-ratio:4/3;overflow:hidden;display:block}
+.ct-chambre__photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.ct-chambre:hover .ct-chambre__photo img{transform:scale(1.04)}
+.ct-chambre__corps{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px}
+.ct-chambre__titre,.ct-service__titre{font-family:var(--f-titre);font-size:1.55rem;font-weight:500;color:var(--ct-brun);margin:0}
+.ct-chambre__resume,.ct-service__resume{color:var(--ct-brun-doux);font-size:.95rem}
+.ct-chambre__voir{margin-top:6px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ct-magenta)}
+@media (max-width:960px){.ct-chambres{grid-auto-columns:calc((100% - 18px)/2)}}
+@media (max-width:600px){.ct-chambres{grid-auto-columns:86%}}
+.ct-centre{display:flex;justify-content:center;margin-top:28px}
+.ct-liste{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ct-liste li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.ct-liste svg{width:20px;height:20px;flex:none;color:var(--ct-magenta);margin-top:2px}
+.ct-modale-photo{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:3/2}
+.ct-modale-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- services (section demandée par Nathan) ---------- */
+.ct-services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.ct-service{display:flex;flex-direction:column;padding:10px;border:1px solid var(--bordure-douce);border-radius:20px;background:#fff;cursor:pointer;text-align:left;box-shadow:var(--ombre-carte);transition:box-shadow .35s ease}
+.ct-service:hover,.ct-service:focus-visible{box-shadow:var(--ombre-survol)}
+.ct-service__photo{display:block;aspect-ratio:1/1;border-radius:14px;overflow:hidden}
+.ct-service__photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.ct-service:hover .ct-service__photo img{transform:scale(1.04)}
+.ct-service__corps{display:flex;flex-direction:column;gap:6px;padding:16px 10px 12px}
+.ct-service--accueil{cursor:default;background:var(--ct-brun);color:#fff;border-color:var(--ct-brun);padding:24px 22px;gap:14px}
+.ct-service--accueil .ct-service__titre{color:#fff;font-size:1.45rem}
+.ct-accueil{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ct-accueil li{display:flex;gap:12px;align-items:flex-start;line-height:1.3}
+.ct-accueil svg{width:24px;height:24px;flex:none;color:var(--ct-magenta)}
+.ct-accueil b{display:block;font-weight:700}
+.ct-accueil small{display:block;color:rgba(255,255,255,.8);font-size:.88rem}
+@media (max-width:1060px){.ct-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ct-services{grid-template-columns:1fr}}
+
+/* ---------- galerie : grille pleine et d'équerre (O6), coins tenus au survol (O7) ---------- */
+.ct-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ct-tuile{display:block;width:100%;aspect-ratio:3/2;margin:0;padding:0;border:0;border-radius:12px;overflow:hidden;isolation:isolate;cursor:pointer;background:var(--ct-creme-2)}
+.ct-tuile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.ct-tuile:hover img{transform:scale(1.04)}
+@media (max-width:700px){.ct-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* ---------- alentours ---------- */
+.ct-alentours{display:grid;gap:18px}
+.ct-alentours--photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ct-alentours--textes{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+.ct-alentour{position:relative;border-radius:var(--r-carte);overflow:hidden;min-height:360px;display:flex;color:#fff;box-shadow:var(--ombre-carte)}
+.ct-alentour img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ct-alentour:hover img{transform:scale(1.03)}
+.ct-alentour::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,24,20,.02) 35%,rgba(33,24,20,.82) 100%)}
+.ct-alentour__corps{position:relative;z-index:1;align-self:flex-end;padding:22px}
+.ct-alentour__repere{display:inline-block;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;margin-bottom:6px}
+.ct-alentour h3{margin:0;font-size:1.4rem;color:#fff}
+.ct-alentour--texte{background:#fff;color:var(--ct-brun);min-height:0;border:1px solid var(--bordure-douce);box-shadow:none}
+.ct-alentour--texte::after{display:none}
+.ct-alentour--texte h3{color:var(--ct-brun);font-size:1.25rem}
+.ct-alentour--texte .ct-alentour__repere{color:var(--ct-magenta)}
+.ct-alentour--texte .ct-alentour__corps{align-self:stretch}
+.ct-credits{margin:14px auto 0;max-width:62ch;font-size:.8rem;line-height:1.5;color:var(--ct-brun-doux);text-align:center}
+@media (max-width:860px){.ct-alentours--photos,.ct-alentours--textes{grid-template-columns:1fr}.ct-alentour{min-height:280px}}
+
+/* ---------- contact (O9, O10, O11) ---------- */
+.contact{background:var(--ct-creme-2)}
+.ct-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.5vw,52px);align-items:stretch}
+.ct-carte{position:relative;height:100%;min-height:380px;border-radius:var(--r-carte);overflow:hidden;box-shadow:var(--ombre-carte)}
+.ct-carte iframe{position:absolute;left:0;width:100%;top:-70px;height:calc(100% + 140px);border:0;pointer-events:none}
+.ct-coord{margin-top:22px;display:grid;gap:4px}
+.ct-coord p{margin:0;font-size:1.05rem;font-weight:400;text-decoration:none;color:var(--ct-brun)}
+.ct-coord__tel{font-family:var(--f-titre);font-size:1.4rem !important}
+@media (max-width:860px){.ct-contact{grid-template-columns:1fr}.ct-carte{min-height:280px}.ct-contact__form{order:-1}}
+
+/* ---------- pied de page clair ---------- */
+.pied{background:var(--ct-creme);color:var(--ct-brun);border-top:1px solid var(--bordure-douce)}
+.pied a{color:var(--ct-brun)}
+.pied a:hover{color:var(--ct-magenta)}
+.pied__titre{color:var(--ct-magenta)}
+.pied__baseline,.pied__bas{color:var(--ct-brun-doux)}
+.pied .logo__image{height:72px;width:auto}
+.ct-pied{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:760px){.ct-pied{grid-template-columns:1fr}}
+
+/* ---------- pages FAQ et mentions ---------- */
+.ct-page{padding-block:calc(var(--h-header) + 40px) clamp(48px,8vw,96px)}
+.ct-page h1{margin:0 0 18px}
+.ct-faq__q{border-top:1px solid var(--bordure-douce);padding:18px 0}
+.ct-faq__q h2{font-size:1.25rem;margin:0 0 8px}
+.ct-faq__q p{margin:0;max-width:70ch}
+.ct-retour{display:inline-block;margin-bottom:24px;font-weight:700;text-decoration:underline}
+
+/* ---------- barre du bas sur téléphone : seulement « Réserver » ---------- */
+.barre-resa{display:none}
+@media (max-width:767px){.barre-resa{display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid var(--bordure-douce);padding:10px 12px}.barre-resa .btn{width:100%;justify-content:center}body{padding-bottom:72px}}
+@media (max-width:767px){.hero__ctas .btn{width:auto}}
+
+/* ---------- corrections relevées sur les captures à 375 px ---------- */
+@media (max-width:900px){
+  .points__item{display:flex !important;flex-direction:column !important;flex-wrap:nowrap !important;justify-content:flex-start !important;background:none !important;border-radius:0 !important}
+  .points__libelle{flex:none !important}
+  .points__chiffre{font-size:1.6rem}
+}
+.ct-alentour--texte{min-height:0 !important}
+@media (max-width:767px){.ct-equipe__nom{font-size:2.3rem !important}}
+
+/* Les 5 styles de chambres visibles d'un coup sur ordinateur : 3 puis 2 centrées (relevé de la validation client) */
+@media (min-width:961px){
+  .ct-defile{overflow:visible;scroll-snap-type:none}
+  .ct-chambres{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+  .ct-chambre{flex:0 0 calc((100% - 36px)/3)}
+}
